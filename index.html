@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ravikumar Munivel | Full-Stack Web Developer (React • Laravel • SQL)</title>
+  <meta name="description" content="Portfolio of Ravikumar Munivel, Full-Stack Web Developer specializing in React, TypeScript, Laravel, RESTful APIs, and MySQL with 4 years of experience." />
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              darkBg: '#090d16',
+              darkCard: '#111827',
+              darkBorder: '#1f2937',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#090d16] dark:text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-300 transition-colors duration-300 bg-grid-pattern">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-[#090d16]/85 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          R
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-slate-900 dark:text-white tracking-tight leading-none">Ravikumar Munivel</span>
+          <span class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">full-stack.dev</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/80 p-1 rounded-xl border border-slate-200/60 dark:border-slate-800">
+        <a href="#about" class="nav-link px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">About</a>
+        <a href="#skills" class="nav-link px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Skills</a>
+        <a href="#experience" class="nav-link px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Experience</a>
+        <a href="#projects" class="nav-link px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Projects</a>
+        <a href="#education" class="nav-link px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Education</a>
+        <a href="#contact" class="nav-link px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2.5">
+        <button id="open-resume-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500 hover:text-white transition-all">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Resume CV</span>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Switch to light theme" class="w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-amber-400 border border-slate-200 dark:border-slate-700 hover:border-emerald-500/50 transition-all">
+          <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-xl flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <nav id="mobile-menu" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1320] px-4 py-4 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Technical Skills</a>
+      <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Experience Timeline</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Key Projects</a>
+      <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Education & Certifications</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+      <button id="mobile-resume-btn" type="button" class="w-full mt-2 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white">
+        <i class="fa-regular fa-file-lines"></i> View / Print Full Resume
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="pt-14 pb-20 md:pt-24 md:pb-28">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Intro Content -->
+        <div class="lg:col-span-7 space-y-6" data-reveal="left">
+          <div class="hero-availability inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-medium">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Available for Full-Stack Roles & Architecture Consulting
+          </div>
+
+          <div class="space-y-3">
+            <p class="font-mono text-sm text-amber-600 dark:text-amber-400 tracking-wide uppercase">Hello, World — I am</p>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              Ravikumar <span class="hero-name-glow text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-400">Munivel</span>
+            </h1>
+            <h2 class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300 flex flex-wrap items-center gap-2">
+              <span>Full-Stack Web Developer</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-sm px-3 py-1 rounded-xl bg-slate-200/70 dark:bg-slate-800/90 text-emerald-700 dark:text-emerald-400 border border-slate-300/60 dark:border-slate-700">
+                React • Laravel • SQL
+              </span>
+            </h2>
+          </div>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+            Results-driven Full-Stack Web Developer with <strong class="text-slate-900 dark:text-white font-semibold">4 years of experience</strong> designing, developing, and deploying responsive, scalable web applications. Focused on clean architecture, MySQL performance optimization, and seamless user experiences in Agile environments.
+          </p>
+
+          <!-- Location & Quick Info Pills -->
+          <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-mono">
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <i class="fa-solid fa-location-dot text-emerald-500"></i>
+              Saram, Puducherry - 605013, India
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+              <i class="fa-solid fa-briefcase text-amber-500"></i>
+              4+ Years Experience
+            </span>
+          </div>
+
+          <!-- Primary CTA Buttons -->
+          <div class="hero-actions flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/25 transition-all hover:-translate-y-0.5">
+              <span>Explore Projects</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+
+            <button id="copy-email-hero" type="button" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-mono text-sm border border-slate-200 dark:border-slate-700 transition-all">
+              <i class="fa-regular fa-copy text-emerald-500"></i>
+              <span>msmnr29@gmail.com</span>
+            </button>
+
+            <a href="tel:+918248128077" class="inline-flex items-center gap-2 px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm border border-slate-200 dark:border-slate-700 transition-all">
+              <i class="fa-solid fa-phone text-amber-500 text-xs"></i>
+              <span>+91 8248128077</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Developer Architecture Card -->
+        <div class="lg:col-span-5" data-reveal="right">
+          <div class="rounded-3xl bg-white/90 dark:bg-[#111827]/95 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+            <!-- Terminal Top Bar -->
+            <div class="px-5 py-3.5 bg-slate-100 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              </div>
+              <span class="font-mono text-xs text-slate-500 dark:text-slate-400">ravikumar.config.ts</span>
+              <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">v2026</span>
+            </div>
+
+            <!-- Code-style Profile Spec -->
+            <div class="profile-code p-6 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
+              <div class="text-slate-400">// Full-Stack Developer Profile</div>
+              <div class="mt-2">
+                <span class="text-purple-600 dark:text-purple-400">export const</span>
+                <span class="text-amber-600 dark:text-amber-300"> developer</span> = {
+              </div>
+              <div class="pl-4 space-y-1.5 mt-1">
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400">name:</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">"Ravikumar Munivel"</span>,
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400">currentRole:</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">"Web Developer @ EVENTURERS"</span>,
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400">coreStack:</span> [
+                  <span class="text-amber-600 dark:text-amber-300">"React"</span>,
+                  <span class="text-amber-600 dark:text-amber-300">"TypeScript"</span>,
+                  <span class="text-amber-600 dark:text-amber-300">"Laravel"</span>,
+                  <span class="text-amber-600 dark:text-amber-300">"MySQL"</span>
+                  ],
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400">cloudAndOps:</span> [
+                  <span class="text-emerald-600 dark:text-emerald-400">"AWS"</span>,
+                  <span class="text-emerald-600 dark:text-emerald-400">"CI/CD"</span>,
+                  <span class="text-emerald-600 dark:text-emerald-400">"Git"</span>
+                  ],
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400">specialties:</span> [
+                  <div class="pl-4 text-sky-600 dark:text-sky-400">
+                    "RESTful API Architecture",<br/>
+                    "RBAC & Payment Gateways",<br/>
+                    "SQL Query Optimization"
+                  </div>
+                  ],
+                </div>
+                <div>
+                  <span class="text-slate-500 dark:text-slate-400">education:</span>
+                  <span class="text-emerald-600 dark:text-emerald-400">"MCA — Pondicherry University"</span>
+                </div>
+              </div>
+              <div>};</div>
+            </div>
+
+            <!-- Bottom Metrics Strip -->
+            <div class="grid grid-cols-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 divide-x divide-slate-200 dark:divide-slate-800 text-center">
+              <div class="p-3.5">
+                <div class="font-display font-bold text-lg text-slate-900 dark:text-white">4+ Yrs</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">Full-Stack Exp.</div>
+              </div>
+              <div class="p-3.5">
+                <div class="font-display font-bold text-lg text-emerald-600 dark:text-emerald-400">End-to-End</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">UI • API • MySQL</div>
+              </div>
+              <div class="p-3.5">
+                <div class="font-display font-bold text-lg text-amber-600 dark:text-amber-400">Agile</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">CI/CD & Hypercare</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / SUMMARY SECTION -->
+    <section id="about" data-reveal="bottom" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">01 // Overview</span>
+          <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-1">Engineering Philosophy & Summary</h2>
+        </div>
+        <button id="open-resume-btn-2" type="button" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-emerald-600 hover:text-white transition-colors">
+          <i class="fa-solid fa-print"></i>
+          <span>Open Printable CV</span>
+        </button>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-2 rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+          <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Full-Stack Architecture Built for Production</h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Results-driven Full-Stack Web Developer with 4 years of experience in designing, developing, and deploying responsive, scalable web applications. My core expertise lies in building modern, component-driven frontends with <strong class="text-slate-900 dark:text-white">React and TypeScript</strong> alongside robust backends using <strong class="text-slate-900 dark:text-white">Laravel, RESTful APIs, and relational SQL databases (MySQL)</strong>.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+            Across roles at <span class="text-emerald-600 dark:text-emerald-400 font-medium">EVENTURERS</span>, <span class="text-emerald-600 dark:text-emerald-400 font-medium">Fragiliti Narratives Pvt Ltd</span>, and <span class="text-emerald-600 dark:text-emerald-400 font-medium">Aprotech Solutions</span>, I have owned end-to-end project delivery—from normalized relational database schema design and complex SQL query optimization to Role-Based Access Control (RBAC), third-party payment gateway integrations, and AWS cloud deployments.
+          </p>
+        </div>
+
+        <!-- Core Pillars Card -->
+        <div class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 to-slate-800 text-white border border-slate-700/80 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="font-mono text-xs text-amber-400 uppercase tracking-wider">Core Competencies</span>
+            <ul class="mt-4 space-y-3.5 text-sm text-slate-300">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-layer-group text-emerald-400 mt-1"></i>
+                <span>Component-driven UI engineering in React, TypeScript & Angular</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-server text-emerald-400 mt-1"></i>
+                <span>Scalable Laravel REST APIs, RBAC & Payment Gateways</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-database text-amber-400 mt-1"></i>
+                <span>Normalized MySQL schemas, indexing & query optimization</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-cloud-arrow-up text-amber-400 mt-1"></i>
+                <span>AWS deployments, CI/CD workflows & release hypercare</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 border-t border-slate-700/80 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span>Puducherry, India</span>
+            <span class="text-emerald-400">Agile / Scrum</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS SECTION WITH INTERACTIVE FILTERING -->
+    <section id="skills" data-reveal="top" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-8">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">02 // Technical Stack</span>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-1">Skills & Engineering Ecosystem</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 max-w-2xl">
+          Filter by domain to inspect frontend frameworks, backend services, relational SQL database optimization, cloud DevOps, and visualization tooling.
+        </p>
+      </div>
+
+      <!-- Interactive Category Filter Tabs -->
+      <div id="skill-filters" class="flex flex-wrap gap-2 mb-8">
+        <button data-filter="all" aria-pressed="true" class="skill-filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-md shadow-emerald-600/20 transition-all">
+          All Domains (5)
+        </button>
+        <button data-filter="frontend" aria-pressed="false" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+          <i class="fa-solid fa-code mr-1.5 text-emerald-500"></i>Frontend
+        </button>
+        <button data-filter="backend" aria-pressed="false" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+          <i class="fa-solid fa-gears mr-1.5 text-amber-500"></i>Backend
+        </button>
+        <button data-filter="database" aria-pressed="false" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+          <i class="fa-solid fa-database mr-1.5 text-sky-500"></i>Database & SQL
+        </button>
+        <button data-filter="devops" aria-pressed="false" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+          <i class="fa-brands fa-aws mr-1.5 text-orange-400"></i>Cloud & DevOps
+        </button>
+        <button data-filter="tools" aria-pressed="false" class="skill-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all">
+          <i class="fa-solid fa-chart-pie mr-1.5 text-purple-400"></i>State & Tools
+        </button>
+      </div>
+
+      <!-- Skill Domain Cards Grid -->
+      <div id="skills-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS from structured resume data -->
+      </div>
+    </section>
+
+    <!-- PROFESSIONAL EXPERIENCE TIMELINE -->
+    <section id="experience" data-reveal="left" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">03 // Career Trajectory</span>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-1">Professional Experience</h2>
+      </div>
+
+      <div class="relative pl-6 sm:pl-8 border-l-2 border-slate-200 dark:border-slate-800 space-y-10">
+        <!-- Role 1: EVENTURERS -->
+        <div class="relative group">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></span>
+          <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition-all shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-mono text-xs font-semibold mb-1.5">
+                  Current Role
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Web Developer (Full-Stack)</h3>
+                <p class="text-emerald-600 dark:text-emerald-400 font-semibold text-sm">EVENTURERS</p>
+              </div>
+              <span class="self-start sm:self-center font-mono text-xs px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                Aug 2023 – Present
+              </span>
+            </div>
+
+            <!-- Core Technologies Pill Strip -->
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">React</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Laravel</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">SQL (MySQL)</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">TypeScript</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">JavaScript</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">REST APIs</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">AWS</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Git</span>
+              <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300">Payment Gateways</span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                <span>Acting as a core full-stack developer managing end-to-end frontend and backend architecture across multiple simultaneous web projects.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                <span>Architecting and developing responsive, component-driven user interfaces using React, TypeScript, and modern JavaScript.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                <span>Building, integrating, and optimizing scalable backend services and RESTful APIs using Laravel and PHP.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                <span>Designing normalized relational schemas, writing complex SQL queries, and optimizing MySQL database performance for high-reliability data operations.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                <span>Implementing secure authentication, role-based access control, third-party payment gateway integrations, and cloud deployments on AWS with Git version control.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 2: Fragiliti Narratives Pvt Ltd -->
+        <div class="relative group">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-amber-500/20"></span>
+          <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 transition-all shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Full-Stack Developer</h3>
+                <p class="text-amber-600 dark:text-amber-400 font-semibold text-sm">Fragiliti Narratives Pvt Ltd</p>
+              </div>
+              <span class="self-start sm:self-center font-mono text-xs px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                Feb 2023 – May 2023
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-500 mt-1 text-xs"></i>
+                <span>Contributed as a core member of the Agile Scrum team, taking ownership of feature development and monthly production deployments.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-500 mt-1 text-xs"></i>
+                <span>Provided dedicated hypercare support during production releases and coordinated major and minor release cycles.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Role 3: Aprotech Solutions -->
+        <div class="relative group">
+          <span class="absolute -left-[33px] sm:-left-[41px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-500/20"></span>
+          <div class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-slate-500/40 transition-all shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">Jr. Full-Stack Developer</h3>
+                <p class="text-slate-600 dark:text-slate-300 font-semibold text-sm">Aprotech Solutions</p>
+              </div>
+              <span class="self-start sm:self-center font-mono text-xs px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                Feb 2022 – Jan 2023
+              </span>
+            </div>
+
+            <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                <span>Specialized in Angular frontend development and structured web testing and debugging processes.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                <span>Collaborated cross-functionally on the design, installation, and ongoing maintenance of web systems.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY PROJECTS SECTION WITH INTERACTIVE ARCHITECTURE DRAWER/MODAL -->
+    <section id="projects" data-reveal="right" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">04 // Featured Work</span>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-1">Key Production Projects</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-2">
+          Select any project card to inspect its technical architecture, core modules, and stack responsibilities.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Project 1: MediKallink -->
+        <article class="project-card group rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:shadow-emerald-500/5" data-project="medikallink">
+          <div>
+            <div class="h-36 bg-gradient-to-br from-emerald-600/20 via-teal-600/10 to-slate-900/40 dark:from-emerald-500/20 dark:via-teal-900/30 dark:to-slate-900 p-6 flex flex-col justify-between border-b border-slate-200/70 dark:border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg border border-emerald-500/30">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  Healthcare Ops
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors">
+                MediKallink
+              </h3>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Healthcare platform streamlining medical operations. Engineered the Laravel backend, relational SQL database workflows, and secure multi-role login functionality.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">Laravel</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">PHP</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">MySQL</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">RBAC</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">REST APIs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button type="button" class="open-project-btn w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800/90 group-hover:bg-emerald-600 text-slate-800 dark:text-slate-200 group-hover:text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+              <span>Inspect Case Study</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 2: AnyMile -->
+        <article class="project-card group rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:shadow-amber-500/5" data-project="anymile">
+          <div>
+            <div class="h-36 bg-gradient-to-br from-amber-500/20 via-orange-500/10 to-slate-900/40 dark:from-amber-500/20 dark:via-orange-950/30 dark:to-slate-900 p-6 flex flex-col justify-between border-b border-slate-200/70 dark:border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg border border-amber-500/30">
+                  <i class="fa-solid fa-jet-fighter-up"></i>
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  B2B Drone Logistics
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition-colors">
+                AnyMile
+              </h3>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                End-to-end drone delivery platform for B2B operations. Built real-time order tracking modules using Angular and TypeScript.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400">Angular</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400">TypeScript</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Real-Time Tracking</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">REST APIs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button type="button" class="open-project-btn w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800/90 group-hover:bg-amber-500 text-slate-800 dark:text-slate-200 group-hover:text-slate-950 font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+              <span>Inspect Case Study</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </button>
+          </div>
+        </article>
+
+        <!-- Project 3: FairDay -->
+        <article class="project-card group rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-sky-500/60 transition-all duration-300 flex flex-col justify-between overflow-hidden shadow-sm hover:shadow-xl hover:shadow-sky-500/5" data-project="fairday">
+          <div>
+            <div class="h-36 bg-gradient-to-br from-sky-500/20 via-indigo-500/10 to-slate-900/40 dark:from-sky-500/20 dark:via-indigo-950/30 dark:to-slate-900 p-6 flex flex-col justify-between border-b border-slate-200/70 dark:border-slate-800">
+              <div class="flex items-center justify-between">
+                <span class="w-11 h-11 rounded-2xl bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center text-lg border border-sky-500/30">
+                  <i class="fa-solid fa-chart-line"></i>
+                </span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-900/90 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                  Payroll & Analytics
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-sky-400 transition-colors">
+                FairDay
+              </h3>
+            </div>
+
+            <div class="p-6 space-y-4">
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Employee payroll and monitoring tool. Integrated interactive data visualizations and reporting dashboards using D3.js, Vega Charts, and Kendo UI.
+              </p>
+
+              <div class="flex flex-wrap gap-1.5">
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-400">D3.js</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-400">Vega Charts</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-700 dark:text-sky-400">Kendo UI</span>
+                <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Analytics Dashboard</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6">
+            <button type="button" class="open-project-btn w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800/90 group-hover:bg-sky-600 text-slate-800 dark:text-slate-200 group-hover:text-white font-semibold text-xs flex items-center justify-center gap-2 transition-colors">
+              <span>Inspect Case Study</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDUCATION & CERTIFICATIONS SECTION -->
+    <section id="education" data-reveal="bottom" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">05 // Academic & Credentials</span>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-1">Education & Certifications</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Education Column -->
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-display text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2.5">
+            <i class="fa-solid fa-graduation-cap text-emerald-500"></i>
+            <span>Academic Degrees</span>
+          </h3>
+
+          <div class="rounded-3xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 font-semibold">2019 – 2022</span>
+              <span class="text-xs font-mono text-slate-500">Postgraduate</span>
+            </div>
+            <h4 class="font-display text-lg font-bold text-slate-900 dark:text-white">Master of Computer Applications (MCA)</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Pondicherry University</p>
+          </div>
+
+          <div class="rounded-3xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="font-mono text-xs px-3 py-1 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-400 font-semibold">2016 – 2019</span>
+              <span class="text-xs font-mono text-slate-500">Undergraduate</span>
+            </div>
+            <h4 class="font-display text-lg font-bold text-slate-900 dark:text-white">Bachelor of Computer Applications (BCA)</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">RGASC</p>
+          </div>
+        </div>
+
+        <!-- Certifications Column -->
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-display text-lg font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2.5">
+            <i class="fa-solid fa-certificate text-amber-500"></i>
+            <span>Verified Certifications</span>
+          </h3>
+
+          <div class="rounded-3xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm divide-y divide-slate-200/70 dark:divide-slate-800">
+            <div class="py-3.5 first:pt-0 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-angular"></i>
+                </span>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Angular Core Deep Dive - Beginner to Advanced</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Frontend Architecture & Component Mastery</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-circle-check text-emerald-500 text-sm shrink-0"></i>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+                  <i class="fa-brands fa-angular"></i>
+                </span>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Angular Forms in Depth & NGRX (Angular 15)</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Reactive Forms & Predictable State Management</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-circle-check text-emerald-500 text-sm shrink-0"></i>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-bolt"></i>
+                </span>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">Reactive Angular Course with RxJS</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Asynchronous Data Streams & Observables</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-circle-check text-emerald-500 text-sm shrink-0"></i>
+            </div>
+
+            <div class="py-3.5 last:pb-0 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-laptop-code"></i>
+                </span>
+                <div>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">NPTEL Joy of Computing - SWAYAM</h4>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Algorithmic Thinking & Programming Foundations</p>
+                </div>
+              </div>
+              <i class="fa-solid fa-circle-check text-emerald-500 text-sm shrink-0"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" data-reveal="top" class="py-16 border-t border-slate-200/80 dark:border-slate-800/80">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-600 dark:text-emerald-400">06 // Get In Touch</span>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-1">Let's Build Scalable Software</h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 max-w-xl">
+          Reach out for full-stack React/Laravel engineering roles, API & SQL database architecture, or web application development opportunities.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Direct Contact Info Cards -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-3xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 space-y-5">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Email Address</p>
+                <a href="mailto:msmnr29@gmail.com" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-emerald-500 break-all">
+                  msmnr29@gmail.com
+                </a>
+                <div class="mt-2">
+                  <button id="copy-email-contact" type="button" class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-emerald-600 hover:text-white transition-colors">
+                    <i class="fa-regular fa-copy"></i> Copy Email
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Phone / WhatsApp</p>
+                <a href="tel:+918248128077" class="text-sm sm:text-base font-semibold text-slate-900 dark:text-white hover:text-amber-500">
+                  +91 8248128077
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4 pt-4 border-t border-slate-200/70 dark:border-slate-800">
+              <div class="w-11 h-11 rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </div>
+              <div>
+                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Location</p>
+                <p class="text-sm font-medium text-slate-800 dark:text-slate-200 leading-relaxed">
+                  146, Naveenagarden, Saram,<br/>Puducherry - 605013, India
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Working Interactive Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="rounded-3xl p-6 sm:p-8 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sender-name" class="block text-xs font-mono font-medium text-slate-600 dark:text-slate-400 mb-1.5">Your Name *</label>
+                <input id="sender-name" name="name" type="text" required placeholder="e.g., Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors" />
+              </div>
+              <div>
+                <label for="sender-email" class="block text-xs font-mono font-medium text-slate-600 dark:text-slate-400 mb-1.5">Your Email *</label>
+                <input id="sender-email" name="email" type="email" required placeholder="e.g., priya@company.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors" />
+              </div>
+            </div>
+
+            <div>
+              <label for="sender-subject" class="block text-xs font-mono font-medium text-slate-600 dark:text-slate-400 mb-1.5">Subject *</label>
+              <input id="sender-subject" name="subject" type="text" required placeholder="Full-Stack Developer Opportunity / Project Inquiry" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors" />
+            </div>
+
+            <div>
+              <label for="sender-message" class="block text-xs font-mono font-medium text-slate-600 dark:text-slate-400 mb-1.5">Message *</label>
+              <textarea id="sender-message" name="message" rows="4" required placeholder="Hi Ravikumar, I reviewed your portfolio and would love to discuss..." class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 transition-colors resize-none"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+              <span class="text-xs text-slate-500 dark:text-slate-400">
+                Opens a pre-filled email draft to <strong class="text-slate-700 dark:text-slate-300">msmnr29@gmail.com</strong>
+              </span>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition-all">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                <span>Send Message</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-10 mt-8 bg-white/50 dark:bg-[#070a12]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+        <span class="font-semibold text-slate-800 dark:text-slate-200">Ravikumar Munivel</span>
+        <span>— Full-Stack Web Developer (React • Laravel • SQL)</span>
+      </div>
+      <div class="font-mono">
+        Puducherry, India • Open-Source Portfolio Ready for GitHub Pages
+      </div>
+    </div>
+  </footer>
+
+  <!-- PROJECT CASE STUDY MODAL -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-badge" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-fadeIn">
+      <div class="px-6 py-4 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="modal-project-badge" class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">Project Architecture</span>
+        </div>
+        <button id="close-project-modal" type="button" aria-label="Close Modal" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-500 flex items-center justify-center border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="modal-project-body" class="p-6 sm:p-8 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE / DOWNLOADABLE RESUME MODAL -->
+  <div id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" aria-hidden="true" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-4xl rounded-3xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Modal Action Bar -->
+      <div class="no-print px-6 py-4 bg-slate-100 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <i class="fa-regular fa-file-lines text-emerald-500"></i>
+          <span id="resume-modal-title" class="font-display font-bold text-sm text-slate-900 dark:text-white">Ravikumar_Munivel_Full_Stack_Web_Developer_Resume</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="print-resume-action" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">
+            <i class="fa-solid fa-print"></i>
+            <span>Print / Save as PDF</span>
+          </button>
+          <button id="close-resume-modal" type="button" aria-label="Close Resume Modal" class="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-500 flex items-center justify-center border border-slate-200 dark:border-slate-700">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Printable Resume Document -->
+      <div id="printable-resume-area" class="p-6 sm:p-10 overflow-y-auto bg-white text-slate-900 space-y-6 text-sm leading-relaxed">
+        <div class="border-b-2 border-slate-900 pb-4">
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">RAVIKUMAR MUNIVEL</h1>
+          <p class="font-semibold text-emerald-700 text-base mt-0.5">Full-Stack Web Developer (React • Laravel • SQL)</p>
+          <p class="text-xs text-slate-600 mt-1.5 font-mono">
+            146, Naveenagarden, Saram, Puducherry - 605013 | +91 8248128077 | msmnr29@gmail.com
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Summary</h2>
+          <p class="text-slate-700 text-xs sm:text-sm">
+            Results-driven Full-Stack Web Developer with 4 years of experience in designing, developing, and deploying responsive, scalable web applications. Core expertise in building modern frontends with React and TypeScript alongside robust backends using Laravel, RESTful APIs, and relational SQL databases (MySQL). Focused on clean, maintainable architecture, performance optimization, and seamless user experience in Agile environments.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Technical Skills</h2>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs text-slate-700">
+            <p><strong>Frontend:</strong> React, TypeScript, JavaScript (ES6+), Angular, HTML5, CSS3, SCSS, Bootstrap, jQuery</p>
+            <p><strong>Backend:</strong> Laravel (PHP), REST APIs, Node.js, .NET, Role-Based Access Control (RBAC), Authentication</p>
+            <p><strong>Database & SQL:</strong> MySQL, SQL Query Optimization, Relational Schema Design, Migrations & Indexing</p>
+            <p><strong>Cloud & DevOps:</strong> AWS, Git, GitHub, CI/CD Release Workflows, Production Deployment & Hypercare</p>
+            <p class="sm:col-span-2"><strong>State & Tools:</strong> Redux / Context API, NGRX, RxJS, Payment Gateways (Stripe, Paytm, Razorpay), D3.js, Vega Charts, Kendo UI, Agile/Scrum</p>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Experience</h2>
+          <div class="space-y-4 text-xs">
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Web Developer (Full-Stack) — EVENTURERS</span>
+                <span>Aug 2023 – Present</span>
+              </div>
+              <p class="text-slate-600 italic mb-1">Core Technologies: React, Laravel, SQL (MySQL), TypeScript, JavaScript, REST APIs, AWS, Git, Payment Gateways</p>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700">
+                <li>Acting as a core full-stack developer managing end-to-end frontend and backend architecture across multiple simultaneous web projects.</li>
+                <li>Architecting and developing responsive, component-driven user interfaces using React, TypeScript, and modern JavaScript.</li>
+                <li>Building, integrating, and optimizing scalable backend services and RESTful APIs using Laravel and PHP.</li>
+                <li>Designing normalized relational schemas, writing complex SQL queries, and optimizing MySQL database performance for high-reliability data operations.</li>
+                <li>Implementing secure authentication, role-based access control, third-party payment gateway integrations, and cloud deployments on AWS with Git version control.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Full-Stack Developer — Fragiliti Narratives Pvt Ltd</span>
+                <span>Feb 2023 – May 2023</span>
+              </div>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700 mt-1">
+                <li>Contributed as a core member of the Agile Scrum team, taking ownership of feature development and monthly production deployments.</li>
+                <li>Provided dedicated hypercare support during production releases and coordinated major and minor release cycles.</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-bold text-slate-900">
+                <span>Jr. Full-Stack Developer — Aprotech Solutions</span>
+                <span>Feb 2022 – Jan 2023</span>
+              </div>
+              <ul class="list-disc pl-5 space-y-1 text-slate-700 mt-1">
+                <li>Specialized in Angular frontend development and structured web testing and debugging processes.</li>
+                <li>Collaborated cross-functionally on the design, installation, and ongoing maintenance of web systems.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Key Projects</h2>
+          <ul class="list-disc pl-5 space-y-1 text-xs text-slate-700">
+            <li><strong>MediKallink:</strong> Healthcare platform streamlining medical operations. Engineered the Laravel backend, relational SQL database workflows, and secure multi-role login functionality.</li>
+            <li><strong>AnyMile:</strong> End-to-end drone delivery platform for B2B operations. Built real-time order tracking modules using Angular and TypeScript.</li>
+            <li><strong>FairDay:</strong> Employee payroll and monitoring tool. Integrated interactive data visualizations and reporting dashboards using D3.js, Vega Charts, and Kendo UI.</li>
+          </ul>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 text-xs">
+          <div>
+            <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Education</h2>
+            <p class="font-semibold text-slate-900">Master of Computer Applications (MCA)</p>
+            <p class="text-slate-600 mb-2">Pondicherry University (2019 – 2022)</p>
+            <p class="font-semibold text-slate-900">Bachelor of Computer Applications (BCA)</p>
+            <p class="text-slate-600">RGASC (2016 – 2019)</p>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-xs uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Certifications</h2>
+            <ul class="list-disc pl-5 space-y-1 text-slate-700">
+              <li>Angular Core Deep Dive - Beginner to Advanced</li>
+              <li>Angular Forms in Depth & NGRX (Angular 15)</li>
+              <li>Reactive Angular Course with RxJS</li>
+              <li>NPTEL Joy of Computing - SWAYAM</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/portfolio.js" defer></script>
+</body>
+</html>

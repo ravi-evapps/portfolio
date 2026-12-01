@@ -1,0 +1,225 @@
+/* Custom subtle grid background & glassmorphic utilities */
+    .bg-grid-pattern {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    }
+    .dark .bg-grid-pattern {
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    /* Print styles for clean Resume export */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-resume-area, #printable-resume-area * {
+        visibility: visible;
+      }
+      #printable-resume-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    :root {
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      overflow-x: clip;
+      position: relative;
+    }
+
+    main {
+      overflow-x: clip;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20% -10% auto;
+      height: 34rem;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 18% 20%, rgba(16, 185, 129, 0.12), transparent 48%),
+        radial-gradient(ellipse at 82% 10%, rgba(20, 184, 166, 0.1), transparent 42%);
+      filter: blur(24px);
+    }
+
+    .dark body::before {
+      background:
+        radial-gradient(ellipse at 18% 20%, rgba(16, 185, 129, 0.17), transparent 48%),
+        radial-gradient(ellipse at 82% 10%, rgba(20, 184, 166, 0.12), transparent 42%);
+    }
+
+    main > section {
+      scroll-margin-top: 5rem;
+    }
+
+    .hero-name-glow {
+      filter: drop-shadow(0 0 0.55rem rgba(16, 185, 129, 0.45));
+      animation: name-glow 4s ease-in-out infinite alternate;
+    }
+
+    html.reveal-ready [data-reveal] {
+      opacity: 0;
+      transform: translate3d(0, 2rem, 0);
+      transition:
+        opacity 680ms ease,
+        transform 780ms cubic-bezier(0.2, 0.75, 0.25, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    html.reveal-ready [data-reveal="left"] {
+      transform: translate3d(-3rem, 0, 0);
+    }
+
+    html.reveal-ready [data-reveal="right"] {
+      transform: translate3d(3rem, 0, 0);
+    }
+
+    html.reveal-ready [data-reveal="top"] {
+      transform: translate3d(0, -2rem, 0);
+    }
+
+    html.reveal-ready [data-reveal="bottom"] {
+      transform: translate3d(0, 2rem, 0);
+    }
+
+    html.reveal-ready [data-reveal].is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+
+    @keyframes name-glow {
+      from {
+        filter: drop-shadow(0 0 0.35rem rgba(16, 185, 129, 0.3));
+      }
+      to {
+        filter: drop-shadow(0 0 0.8rem rgba(45, 212, 191, 0.65));
+      }
+    }
+
+    .project-card,
+    #skills-grid > div,
+    #experience .group > div:last-child {
+      transition:
+        transform 220ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease;
+    }
+
+    .project-card:hover,
+    #skills-grid > div:hover,
+    #experience .group > div:last-child:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 48px rgba(16, 185, 129, 0.1);
+    }
+
+    a,
+    button,
+    input,
+    textarea {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(16, 185, 129, 0.75);
+      outline-offset: 3px;
+    }
+
+    .modal-open {
+      overflow: hidden;
+    }
+
+    #toast-container {
+      max-width: min(24rem, calc(100vw - 2rem));
+    }
+
+    @media (max-width: 639px) {
+      main > section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+
+      #hero {
+        padding-top: 3rem;
+        padding-bottom: 4rem;
+      }
+
+      #hero .hero-name-glow {
+        white-space: nowrap;
+      }
+
+      #hero .hero-availability {
+        max-width: 100%;
+        border-radius: 1rem;
+        line-height: 1.5;
+      }
+
+      #hero .profile-code {
+        padding: 1rem;
+        font-size: 0.68rem;
+      }
+
+      #hero .hero-actions > * {
+        width: 100%;
+        justify-content: center;
+      }
+
+      #resume-modal {
+        align-items: flex-start;
+        overflow-y: auto;
+      }
+
+      #resume-modal > div {
+        max-height: none;
+        margin-block: auto;
+      }
+
+      #resume-modal-title {
+        overflow-wrap: anywhere;
+      }
+
+      #toast-container {
+        right: 1rem;
+        bottom: 1rem;
+        left: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      html.reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
