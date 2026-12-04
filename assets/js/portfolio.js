@@ -4,7 +4,7 @@
         id: 'frontend',
         title: 'Frontend Engineering',
         icon: 'fa-solid fa-code',
-        accent: 'emerald',
+        accent: 'violet',
         description: 'Component-driven, responsive user interfaces built for speed and accessibility.',
         skills: ['React', 'TypeScript', 'JavaScript (ES6+)', 'Angular', 'HTML5', 'CSS3', 'SCSS', 'Bootstrap', 'jQuery']
       },
@@ -12,7 +12,7 @@
         id: 'backend',
         title: 'Backend & API Architecture',
         icon: 'fa-solid fa-gears',
-        accent: 'amber',
+        accent: 'cyan',
         description: 'Scalable server-side logic, RESTful services, and secure authentication flows.',
         skills: ['Laravel (PHP)', 'REST APIs', 'Node.js', '.NET', 'Role-Based Access Control (RBAC)', 'Authentication']
       },
@@ -110,8 +110,8 @@
     function showToast(message) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700 dark:border-emerald-400/40 transition-all duration-300';
-      toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 dark:text-white"></i><span>${message}</span>`;
+      toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-violet-600 text-white text-xs sm:text-sm font-medium shadow-xl border border-slate-700 dark:border-violet-400/40 transition-all duration-300 toast-enter';
+      toast.innerHTML = `<i class="fa-solid fa-circle-check text-violet-400 dark:text-white"></i><span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
@@ -149,6 +149,92 @@
       }
     }
 
+
+    // ---------- Motion & transition effects ----------
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    function bindTiltCards(root = document) {
+      if (prefersReducedMotion() || !finePointer()) return;
+      root.querySelectorAll('.tilt-card:not([data-tilt-bound])').forEach(card => {
+        card.dataset.tiltBound = 'true';
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty('--mx', `${px * 100}%`);
+          card.style.setProperty('--my', `${py * 100}%`);
+          card.style.setProperty('--rx', `${(0.5 - py) * 6}deg`);
+          card.style.setProperty('--ry', `${(px - 0.5) * 8}deg`);
+          card.classList.add('is-tilting');
+        });
+        card.addEventListener('pointerleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+        });
+      });
+    }
+
+    function initMotionEffects() {
+      // Stagger children of [data-stagger] containers
+      document.querySelectorAll('[data-stagger]').forEach(group => {
+        [...group.children].forEach((child, i) => child.style.setProperty('--stagger', `${i * 110}ms`));
+      });
+
+      bindTiltCards();
+
+      // Scroll progress bar + header state
+      const progress = document.getElementById('scroll-progress');
+      const header = document.querySelector('header');
+      let ticking = false;
+      const onScroll = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+        header.classList.toggle('is-scrolled', scrollY > 12);
+        ticking = false;
+      };
+      addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive: true });
+      onScroll();
+
+      // Sliding active-section indicator in the desktop nav
+      const nav = document.getElementById('desktop-nav');
+      const indicator = document.getElementById('nav-indicator');
+      const links = [...nav.querySelectorAll('.nav-link')];
+      let activeLink = null;
+      const moveIndicator = (link) => {
+        activeLink = link;
+        links.forEach(l => l.classList.toggle('is-active', l === link));
+        if (!link) { indicator.style.opacity = '0'; return; }
+        indicator.style.opacity = '1';
+        indicator.style.width = `${link.offsetWidth}px`;
+        indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+      };
+      addEventListener('resize', () => moveIndicator(activeLink));
+      if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              moveIndicator(links.find(l => l.getAttribute('href') === `#${entry.target.id}`) || null);
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main > section').forEach(sec => sectionObserver.observe(sec));
+      }
+
+      // Soft glow that follows the cursor
+      const glow = document.getElementById('cursor-glow');
+      if (glow && finePointer() && !prefersReducedMotion()) {
+        addEventListener('pointermove', (e) => {
+          glow.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+          glow.style.opacity = '1';
+        }, { passive: true });
+        document.addEventListener('pointerleave', () => { glow.style.opacity = '0'; });
+      }
+    }
+
     // Render Skill Cards
     function renderSkills(filter = 'all') {
       const grid = document.getElementById('skills-grid');
@@ -157,15 +243,15 @@
         : SKILL_DOMAINS.filter(domain => domain.id === filter);
 
       const accentMap = {
-        emerald: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25',
-        amber: 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/25',
+        violet: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/25',
+        cyan: 'text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 border-cyan-500/25',
         sky: 'text-sky-600 dark:text-sky-400 bg-sky-500/10 border-sky-500/25',
         orange: 'text-orange-600 dark:text-orange-400 bg-orange-500/10 border-orange-500/25',
         purple: 'text-purple-600 dark:text-purple-400 bg-purple-500/10 border-purple-500/25'
       };
 
       grid.innerHTML = filtered.map(domain => `
-        <div data-reveal="bottom" class="rounded-3xl p-6 bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 transition-all shadow-sm flex flex-col justify-between">
+        <div data-reveal="bottom" class="tilt-card rounded-3xl p-6 bg-white dark:bg-[#141026] border border-slate-200 dark:border-slate-800 hover:border-violet-500/40 transition-all shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-3 mb-3">
               <span class="w-10 h-10 rounded-xl flex items-center justify-center border ${accentMap[domain.accent]}">
@@ -196,14 +282,20 @@
         btn.addEventListener('click', () => {
           document.querySelectorAll('.skill-filter-btn').forEach(b => {
             b.setAttribute('aria-pressed', 'false');
-            b.classList.remove('active', 'bg-emerald-600', 'text-white', 'shadow-md', 'shadow-emerald-600/20');
+            b.classList.remove('active', 'bg-violet-600', 'text-white', 'shadow-md', 'shadow-violet-600/20');
             b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
           });
           btn.setAttribute('aria-pressed', 'true');
-          btn.classList.add('active', 'bg-emerald-600', 'text-white', 'shadow-md', 'shadow-emerald-600/20');
+          btn.classList.add('active', 'bg-violet-600', 'text-white', 'shadow-md', 'shadow-violet-600/20');
           btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
-          renderSkills(btn.dataset.filter);
-          observeEntranceElements(document.getElementById('skills-grid'));
+          const grid = document.getElementById('skills-grid');
+          grid.classList.add('is-swapping');
+          setTimeout(() => {
+            renderSkills(btn.dataset.filter);
+            grid.classList.remove('is-swapping');
+            observeEntranceElements(grid);
+            bindTiltCards(grid);
+          }, prefersReducedMotion() ? 0 : 180);
         });
       });
 
@@ -223,10 +315,27 @@
       }
       syncThemeIcon();
 
-      themeToggle.addEventListener('click', () => {
-        htmlEl.classList.toggle('dark');
-        syncThemeIcon();
-        showToast(htmlEl.classList.contains('dark') ? 'Switched to Dark Mode' : 'Switched to Light Mode');
+      themeToggle.addEventListener('click', (event) => {
+        const applyTheme = () => {
+          htmlEl.classList.toggle('dark');
+          syncThemeIcon();
+          showToast(htmlEl.classList.contains('dark') ? 'Switched to Dark Mode' : 'Switched to Light Mode');
+        };
+        if (!document.startViewTransition || prefersReducedMotion()) {
+          applyTheme();
+        } else {
+          const rect = themeToggle.getBoundingClientRect();
+          const x = event.clientX || rect.left + rect.width / 2;
+          const y = event.clientY || rect.top + rect.height / 2;
+          const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+          const transition = document.startViewTransition(applyTheme);
+          transition.ready.then(() => {
+            document.documentElement.animate(
+              { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+              { duration: 650, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+            );
+          });
+        }
       });
 
       // Mobile Navigation Toggle
@@ -265,18 +374,26 @@
 
       function openModal(modal, focusSelector) {
         lastFocusedElement = document.activeElement;
-        modal.classList.remove('hidden');
+        modal.classList.remove('hidden', 'is-closing');
         modal.classList.add('flex');
+        void modal.offsetWidth;
+        modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
         modal.querySelector(focusSelector).focus();
       }
 
       function closeModal(modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+        modal.classList.remove('is-open');
+        modal.classList.add('is-closing');
         modal.setAttribute('aria-hidden', 'true');
-        if (document.querySelector('[role="dialog"]:not(.hidden)') === null) {
+        const finish = () => {
+          if (!modal.classList.contains('is-closing')) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex', 'is-closing');
+        };
+        if (prefersReducedMotion()) finish(); else setTimeout(finish, 280);
+        if (document.querySelector('[role="dialog"].is-open') === null) {
           document.body.classList.remove('modal-open');
         }
         if (lastFocusedElement) {
@@ -298,11 +415,11 @@
               <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">${data.summary}</p>
             </div>
             <div>
-              <h4 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 mb-3">Architecture & Engineering Highlights</h4>
+              <h4 class="font-mono text-xs uppercase tracking-wider text-violet-600 dark:text-violet-400 mb-3">Architecture & Engineering Highlights</h4>
               <ul class="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
                 ${data.architecture.map(item => `
                   <li class="flex items-start gap-2.5">
-                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                    <i class="fa-solid fa-circle-check text-violet-500 mt-1 text-xs"></i>
                     <span>${item}</span>
                   </li>
                 `).join('')}
@@ -356,7 +473,7 @@
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          const openDialog = document.querySelector('[role="dialog"]:not(.hidden)');
+          const openDialog = document.querySelector('[role="dialog"].is-open');
           if (openDialog) {
             closeModal(openDialog);
           } else {
@@ -368,17 +485,5 @@
         window.print();
       });
 
-      // Contact Form Submission (Triggers clean mailto + confirmation toast)
-      document.getElementById('contact-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('sender-name').value.trim();
-        const email = document.getElementById('sender-email').value.trim();
-        const subject = document.getElementById('sender-subject').value.trim();
-        const message = document.getElementById('sender-message').value.trim();
-
-        const mailtoBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-        const mailtoSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject}`);
-        window.location.href = `mailto:msmnr29@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-        showToast('Opening your email client with pre-filled message...');
-      });
+      initMotionEffects();
     });
